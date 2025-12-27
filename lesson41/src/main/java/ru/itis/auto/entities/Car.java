@@ -1,11 +1,33 @@
-package ru.itis.auto.entity;
+package ru.itis.auto.entities;
 
+import jakarta.persistence.*;
+
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
+@Entity
 public class Car {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable = false)
     private String model;
+
+    @ManyToOne
+    @JoinColumn(name = "owner_id")
     private User owner;
+
+    @ManyToMany(cascade = CascadeType.PERSIST)
+    @JoinTable(name = "car_place",
+            joinColumns = {@JoinColumn(name = "car_id", referencedColumnName = "id")},
+            inverseJoinColumns = {@JoinColumn(name = "place_id", referencedColumnName = "id")}
+    )
+    private Set<ParkingPlace> parkingPlaces = new HashSet<>();
+
+    public Set<ParkingPlace> getParkingPlaces() {
+        return parkingPlaces;
+    }
 
     public Car() {
 

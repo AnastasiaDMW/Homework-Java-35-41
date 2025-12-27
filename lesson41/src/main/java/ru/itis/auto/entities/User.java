@@ -1,13 +1,22 @@
-package ru.itis.auto.entity;
+package ru.itis.auto.entities;
+
+import jakarta.persistence.*;
 
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+@Entity
+@Table(name = "account")
 public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable = false, length = 300)
     private String name;
     private String email;
+    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
     private Set<Car> cars = new HashSet<>();
 
     public User() {
